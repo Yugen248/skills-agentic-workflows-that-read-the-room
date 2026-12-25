@@ -20,7 +20,7 @@ network:
     - awesome-copilot.github.com
 sandbox:
   agent:
-    version: v0.30.3
+    version: v0.30.2
 engine:
    id: copilot
    copilot-sdk: true
