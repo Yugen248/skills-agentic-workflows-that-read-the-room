@@ -12,12 +12,15 @@ safe-outputs:
     fallback-as-issue: false
 tools:
   edit:
-  web-fetch:
+  bash: [curl]
 network:
   allowed:
     - github.com
     - github.blog
     - awesome-copilot.github.com
+sandbox:
+  agent:
+    version: v0.30.3
 engine:
    id: copilot
    copilot-sdk: true
@@ -37,8 +40,10 @@ Update `site/content/github-info.md` with concise,
 practical updates for readers and include source context when content comes
 from the GitHub Blog or GitHub Changelog.
 
-Use web fetch to read this page before making changes:
-https://awesome-copilot.github.com/workflows/
+Use curl to fetch each web source, explicitly allowing its host:
+- `curl --fail --silent --show-error --location --allow-url github.blog https://github.blog/latest/`
+- `curl --fail --silent --show-error --location --allow-url github.blog https://github.blog/changelog/`
+- `curl --fail --silent --show-error --location --allow-url awesome-copilot.github.com https://awesome-copilot.github.com/workflows/`
 
 Open a pull request for Mona to review.
 Use a pull request title that mentions Mona or GitHub Info.
