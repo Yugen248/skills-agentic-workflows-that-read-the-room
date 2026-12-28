@@ -18,6 +18,7 @@ network:
     - github.com
     - github.blog
     - awesome-copilot.github.com
+model: gpt-5-mini
 sandbox:
   agent:
     version: v0.30.2
