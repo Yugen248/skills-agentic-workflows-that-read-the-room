@@ -1,52 +1,50 @@
 ---
 name: update-github-info
-description: Draft website updates for Mona's GitHub Info site from official GitHub sources.
+description: Keep the site GitHub information page current for Mona review.
 on:
+  schedule: daily
   workflow_dispatch:
-  schedule:
-    - cron: '17 9 * * *'
-safe-outputs:
-  create-pull-request:
-    title-prefix: "[mona] "
-    draft: true
-    fallback-as-issue: false
+permissions:
+  contents: read
+  pull-requests: read
+engine: copilot
 tools:
   edit:
-  bash: [curl]
+  web-fetch:
+  github:
+    toolsets: [repos, pull_requests]
 network:
   allowed:
-    - github.com
+    - defaults
     - github.blog
+    - github.com
     - awesome-copilot.github.com
-model: gpt-6-luna
-sandbox:
-  agent:
-    version: v0.30.2
-engine:
-   id: copilot
-   copilot-sdk: true
+safe-outputs:
+  create-pull-request:
+    title-prefix: "Update GitHub info: "
+    allowed-files:
+      - site/content/github-info.md
+    reviewers:
+      - mona
+strict: true
 ---
 
-# Update Mona's GitHub Info website
+# Update GitHub Info
 
-Read `notes/mona-notes.md` before making changes.
+Update `site/content/github-info.md` with current, relevant GitHub information for Mona to review.
 
-Use these sources:
-- `notes/mona-notes.md`
-- GitHub Blog: https://github.blog/latest/
-- GitHub Changelog: https://github.blog/changelog/
-- Awesome Copilot workflows: https://awesome-copilot.github.com/workflows/
+## Required Inputs
 
-Update `site/content/github-info.md` with concise,
-practical updates for readers and include source context when content comes
-from the GitHub Blog or GitHub Changelog.
+Read `notes/mona-notes.md` first and use it as the editorial brief for what Mona cares about. Use GitHub repository tools for repository guidance or reference files instead of terminal, CLI, or sandboxed commands.
 
-Use curl to fetch each web source, explicitly allowing its host:
-- `curl --fail --silent --show-error --location --allow-url github.blog https://github.blog/latest/`
-- `curl --fail --silent --show-error --location --allow-url github.blog https://github.blog/changelog/`
-- `curl --fail --silent --show-error --location --allow-url awesome-copilot.github.com https://awesome-copilot.github.com/workflows/`
+Use the `web-fetch` tool to fetch these public sources:
 
-Open a pull request for Mona to review.
-Use a pull request title that mentions Mona or GitHub Info.
-Do not write directly to `main`;
-rely on `safe-outputs` with `create-pull-request`.
+- https://github.blog/latest/
+- https://github.blog/changelog/
+- https://awesome-copilot.github.com/workflows/
+
+## Instructions
+
+Compare the notes, current `site/content/github-info.md`, and fetched GitHub Blog and Awesome Copilot workflow sources. Update only `site/content/github-info.md` with concise, useful information that is relevant to the site and Mona's review.
+
+Use the configured safe output `create-pull-request` to open a pull request for Mona to review. Do not write directly to `main`.
